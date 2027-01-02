@@ -223,6 +223,11 @@ jobs:
           cd tmp/${{ matrix.target.sdk_dir }}/package/luci-app-openclash/tools/po2lmo
           make && sudo make install
 
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y coreutils
+
       - name: Compile OpenClash
         run: |
           cd tmp/${{ matrix.target.sdk_dir }}
