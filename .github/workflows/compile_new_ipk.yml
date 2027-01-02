@@ -43,7 +43,7 @@ jobs:
       matrix:
         target:
           - name: ipk
-            sdk_urls: "https://mirrors.aliyun.com/openwrt/releases/24.10.5/targets/x86/64/ https://mirrors.tuna.tsinghua.edu.cn/openwrt/releases/24.10.5/targets/x86/64/ https://mirrors.pku.edu.cn/openwrt/releases/24.10.5/targets/x86/64/openwrt-sdk-24.10.5-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst"
+            sdk_urls: "https://mirrors.aliyun.com/openwrt/releases/22.03.5/targets/x86/64/ https://mirrors.aliyun.com/openwrt/releases/24.10.5/targets/x86/64/ https://mirrors.tuna.tsinghua.edu.cn/openwrt/releases/24.10.5/targets/x86/64/ https://mirrors.pku.edu.cn/openwrt/releases/24.10.5/targets/x86/64/openwrt-sdk-24.10.5-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst"
             sdk_dir: "SDK"
             artifact_pattern: "luci-app-openclash_*.ipk"
           - name: apk
@@ -222,11 +222,6 @@ jobs:
         run: |
           cd tmp/${{ matrix.target.sdk_dir }}/package/luci-app-openclash/tools/po2lmo
           make && sudo make install
-
-      - name: Install build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y coreutils
 
       - name: Compile OpenClash
         run: |
